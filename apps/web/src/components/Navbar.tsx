@@ -3,6 +3,8 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 
+const API_BASE_URL = (process.env.NEXT_PUBLIC_API_URL || "https://gigbid-freelance-assistant-1.onrender.com").replace(/\/$/, "");
+
 export default function Navbar() {
   const [activePersona, setActivePersona] = useState('ai_ml_engineer');
 
@@ -10,7 +12,7 @@ export default function Navbar() {
     const newPersona = e.target.value;
     setActivePersona(newPersona);
     try {
-      await fetch('http://localhost:8000/auth/switch-persona', {
+      await fetch(`${API_BASE_URL}/auth/switch-persona`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ persona: newPersona }),

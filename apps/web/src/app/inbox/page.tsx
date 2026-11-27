@@ -3,6 +3,8 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
 
+const API_BASE_URL = (process.env.NEXT_PUBLIC_API_URL || "https://gigbid-freelance-assistant-1.onrender.com").replace(/\/$/, "");
+
 interface Job {
   id: string;
   title: string;
@@ -27,7 +29,7 @@ export default function InboxPage() {
     setLoading(true);
     setErrorMsg('');
     try {
-      const res = await fetch('http://localhost:8000/jobs?limit=50');
+      const res = await fetch(`${API_BASE_URL}/jobs?limit=50`);
       if (res.ok) {
         const data = await res.json();
         setJobs(Array.isArray(data) ? data : []);
@@ -39,7 +41,7 @@ export default function InboxPage() {
         setJobs([]);
       }
     } catch {
-      setErrorMsg('Cannot connect to backend API on http://localhost:8000. Ensure FastAPI server is running.');
+      setErrorMsg(`Cannot connect to backend API on ${API_BASE_URL}. Ensure FastAPI server is running.`);
       setJobs([]);
     } finally {
       setLoading(false);
@@ -55,7 +57,7 @@ export default function InboxPage() {
     setErrorMsg('');
     setStatusMsg('');
     try {
-      const res = await fetch('http://localhost:8000/jobs/scan', {
+      const res = await fetch(`${API_BASE_URL}/jobs/scan`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
       });

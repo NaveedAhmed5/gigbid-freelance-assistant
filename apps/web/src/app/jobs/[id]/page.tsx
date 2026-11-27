@@ -5,6 +5,8 @@ import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
 import RequirementEvidenceMatrix from '@/components/RequirementEvidenceMatrix';
 
+const API_BASE_URL = (process.env.NEXT_PUBLIC_API_URL || "https://gigbid-freelance-assistant-1.onrender.com").replace(/\/$/, "");
+
 export default function JobDetailPage() {
   const params = useParams();
   const router = useRouter();
@@ -15,7 +17,7 @@ export default function JobDetailPage() {
   const handleTriggerAnalysis = async () => {
     setAnalyzing(true);
     try {
-      await fetch('http://localhost:8000/jobs/analyze', {
+      await fetch(`${API_BASE_URL}/jobs/analyze`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ job_id: jobId }),

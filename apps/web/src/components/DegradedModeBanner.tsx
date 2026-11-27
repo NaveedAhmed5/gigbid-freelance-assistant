@@ -2,6 +2,8 @@
 
 import React, { useState, useEffect } from 'react';
 
+const API_BASE_URL = (process.env.NEXT_PUBLIC_API_URL || "https://gigbid-freelance-assistant-1.onrender.com").replace(/\/$/, "");
+
 interface DegradedModeBannerProps {
   forcedDegraded?: boolean;
 }
@@ -15,7 +17,7 @@ export default function DegradedModeBanner({ forcedDegraded = false }: DegradedM
       return;
     }
     // Check API health status
-    fetch('http://localhost:8000/health')
+    fetch(`${API_BASE_URL}/health`)
       .then((res) => {
         if (!res.ok) setIsDegraded(true);
         else setIsDegraded(false);

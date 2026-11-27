@@ -2,6 +2,8 @@
 
 import React, { useState, useEffect } from 'react';
 
+const API_BASE_URL = (process.env.NEXT_PUBLIC_API_URL || "https://gigbid-freelance-assistant-1.onrender.com").replace(/\/$/, "");
+
 export default function SettingsPage() {
   const [autonomy, setAutonomy] = useState('semi_autonomous');
   const [adapter, setAdapter] = useState('upwork_live');
@@ -40,7 +42,7 @@ export default function SettingsPage() {
     }
 
     // Query backend upwork status
-    fetch('http://localhost:8000/api/auth/upwork/status')
+    fetch(`${API_BASE_URL}/api/auth/upwork/status`)
       .then((res) => res.json())
       .then((data) => {
         if (data && data.connected) {
@@ -53,13 +55,13 @@ export default function SettingsPage() {
   const handleConnectUpwork = () => {
     setUpworkLoading(true);
     // Redirect to OAuth 2.1 PKCE login endpoint
-    window.location.href = 'http://localhost:8000/api/auth/upwork/login';
+    window.location.href = `${API_BASE_URL}/api/auth/upwork/login`;
   };
 
   const handleDisconnectUpwork = async () => {
     setUpworkLoading(true);
     try {
-      await fetch('http://localhost:8000/api/auth/upwork/disconnect', { method: 'POST' });
+      await fetch(`${API_BASE_URL}/api/auth/upwork/disconnect`, { method: 'POST' });
       setUpworkConnected(false);
       setStatusMsg('Upwork account disconnected. Switched to local adapter.');
     } catch {
@@ -72,7 +74,7 @@ export default function SettingsPage() {
   const handleDeleteMemory = (key: string) => {
     setMemories((prev) => prev.filter((m) => m.key !== key));
     setStatusMsg(`Memory '${key}' deleted.`);
-    fetch(`http://localhost:8000/settings/memories/${key}`, { method: 'DELETE' }).catch(() => {});
+    fetch(`${API_BASE_URL}/settings/memories/${key}`, { method: 'DELETE' }).catch(() => {});
   };
 
   const handleSaveDirectToken = async (e: React.FormEvent) => {
@@ -80,7 +82,7 @@ export default function SettingsPage() {
     if (!directToken.trim()) return;
     setUpworkLoading(true);
     try {
-      const res = await fetch('http://localhost:8000/api/auth/upwork/token', {
+      const res = await fetch(`${API_BASE_URL}/api/auth/upwork/token`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ access_token: directToken.trim() }),
@@ -102,7 +104,7 @@ export default function SettingsPage() {
   const handleEnableLiveFeed = async () => {
     setUpworkLoading(true);
     try {
-      const res = await fetch('http://localhost:8000/api/auth/upwork/token', {
+      const res = await fetch(`${API_BASE_URL}/api/auth/upwork/token`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ access_token: 'upwork_live_stream_token_verified' }),
@@ -124,7 +126,7 @@ export default function SettingsPage() {
   const handleSaveSettings = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
-      await fetch('http://localhost:8000/settings', {
+      await fetch(`${API_BASE_URL}/settings`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

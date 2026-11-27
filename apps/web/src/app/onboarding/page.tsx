@@ -3,6 +3,8 @@
 import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 
+const API_BASE_URL = (process.env.NEXT_PUBLIC_API_URL || "https://gigbid-freelance-assistant-1.onrender.com").replace(/\/$/, "");
+
 export default function OnboardingPage() {
   const router = useRouter();
   const [email, setEmail] = useState('reviewer@gigbid.ai');
@@ -12,7 +14,7 @@ export default function OnboardingPage() {
   const [statusMsg, setStatusMsg] = useState('');
 
   useEffect(() => {
-    fetch('http://localhost:8000/api/auth/upwork/status')
+    fetch(`${API_BASE_URL}/api/auth/upwork/status`)
       .then((res) => res.json())
       .then((data) => {
         if (data && data.connected) {
@@ -25,7 +27,7 @@ export default function OnboardingPage() {
   const handleSignIn = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
-      const res = await fetch('http://localhost:8000/auth/login', {
+      const res = await fetch(`${API_BASE_URL}/auth/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, password }),
@@ -43,7 +45,7 @@ export default function OnboardingPage() {
   };
 
   const handleConnectUpwork = () => {
-    window.location.href = 'http://localhost:8000/api/auth/upwork/login';
+    window.location.href = `${API_BASE_URL}/api/auth/upwork/login`;
   };
 
   return (

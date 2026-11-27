@@ -4,6 +4,8 @@ import React, { useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import ProposalStudioEditor from '@/components/ProposalStudioEditor';
 
+const API_BASE_URL = (process.env.NEXT_PUBLIC_API_URL || "https://gigbid-freelance-assistant-1.onrender.com").replace(/\/$/, "");
+
 export default function StudioPage() {
   const params = useParams();
   const router = useRouter();
@@ -21,7 +23,7 @@ Would you be open to a 15-minute technical discussion this week to review the ar
 
   const handleApprove = async (editedText: string) => {
     try {
-      await fetch('http://localhost:8000/approvals/decision', {
+      await fetch(`${API_BASE_URL}/approvals/decision`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -40,7 +42,7 @@ Would you be open to a 15-minute technical discussion this week to review the ar
 
   const handleReject = async (reason: string) => {
     try {
-      await fetch('http://localhost:8000/approvals/decision', {
+      await fetch(`${API_BASE_URL}/approvals/decision`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
